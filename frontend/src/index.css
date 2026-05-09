@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #b026ff;
+  --color-soc-bg: #0a0a0f;
+  --color-soc-card: #14141e;
+  --color-soc-border: #232336;
+}
+
+@layer base {
+  body {
+    @apply bg-soc-bg text-gray-200 antialiased font-sans;
+  }
+}
