@@ -37,8 +37,9 @@ def process_csv_batch(content: bytes):
                 print(f"Missing required column: {col}")
                 return
                 
-        batch_size = 15 # Send 15 comments per Gemini API request
+        batch_size = 40 # Send 40 comments per Gemini API request
         import time
+        last_request_time = 0
         
         for i in range(0, len(df), batch_size):
             batch_df = df.iloc[i:i+batch_size]
@@ -66,9 +67,12 @@ def process_csv_batch(content: bytes):
                 
             if texts:
                 # Sleep to strictly respect 15 RPM free tier limit
-                time.sleep(4.2)
+                elapsed = time.time() - last_request_time
+                if elapsed < 4.1:
+                    time.sleep(4.1 - elapsed)
                 
                 batch_results = analyze_comments_batch(texts)
+                last_request_time = time.time()
                 
                 # Match results with db_comments
                 for j, comment in enumerate(db_comments):
